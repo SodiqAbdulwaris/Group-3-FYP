@@ -1,6 +1,6 @@
 # Group 3 · Prompt-aware LLM request router
 
-**Start here:** [Member instructions and contracts](docs/implementation.md) · [Sprint 1 tickets](docs/sprint-1.md)
+**Start here:** [Member instructions and contracts](docs/implementation.md) · [Sprint 1 tickets](docs/sprint-1.md) | [Detailed implementation specifications](docs/sprint-1-specifications.md)
 
 This starter handles a real HTTP request through a deterministic fake adapter. It needs no database, GPU, training data or hosted account. The dashboard reads a fixture. Real inference, persistence, spending controls and learned routing remain to be built.
 
@@ -11,7 +11,7 @@ This starter handles a real HTTP request through a deterministic fake adapter. I
 Install Git and [uv](https://docs.astral.sh/uv/getting-started/installation/). From a terminal run
 
 ```sh
-git clone https://github.com/SodiqAbdulwaris/Group-3-Final-Year-Project---LLM-Request-Router.git router
+git clone https://github.com/SodiqAbdulwaris/Group-3-FYP.git router
 cd router
 uv sync --locked --python 3.12
 uv run --locked pytest -q
