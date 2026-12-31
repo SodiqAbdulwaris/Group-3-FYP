@@ -48,14 +48,16 @@ ollama create local-qwen2.5-vl-3b-q4_k_m -f Modelfile
 
 The weights are not committed to Git. No hosted calls were made.
 
-Measurements used the same prompt on every run:
+Measurements used this request on every run:
 
 ```sh
 ollama stop local-qwen2.5-vl-3b-q4_k_m
-ollama run --verbose local-qwen2.5-vl-3b-q4_k_m "Explain what a message queue is in one sentence."
+curl http://127.0.0.1:11434/api/chat \
+  -H 'Content-Type: application/json' \
+  -d '{"model":"local-qwen2.5-vl-3b-q4_k_m","messages":[{"role":"user","content":"Explain what a message queue is in one sentence."}],"stream":false}'
 ```
 
-The timings below were collected from the local Ollama `/api/chat` response with `stream: false` and the same prompt, converting its nanosecond fields to milliseconds. GPU memory was sampled with `nvidia-smi` every 100 ms; baseline was 403 MiB before loading.
+The cold run follows `ollama stop`; Warm 1 to Warm 3 repeat the same request immediately afterwards. The timings below come from the response's nanosecond fields converted to milliseconds. GPU memory was sampled with `nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits` every 100 ms; baseline was 403 MiB before loading.
 
 "Cold" means the model was unloaded from the GPU with `ollama stop`, not that the laptop was restarted or that the GGUF file was read from disk for the first time.
 
@@ -74,4 +76,4 @@ The four-run set was repeated: two earlier `ollama run --verbose` capture attemp
 
 Observed memory: peak card usage was 2834 MiB on every run, about 2431 MiB above the 403 MiB baseline. `ollama ps` reported 2.4 GB, 100% GPU, context 8192.
 
-Warm 1 being slower is not caused by the prompt cache. The first answer after a pause is slower: prompt eval took 221 ms after 15 and after 30 idle seconds, and about 10 ms when runs followed each other. The reason is not proven; an idle GPU slowing down is likely.
+Prompt cache is not the cause of slower answers after a pause. Prompt eval took 221 ms after 15 and after 30 idle seconds, and about 10 ms when runs followed each other. The reason is not proven; an idle GPU slowing down is likely. The four runs above had no pauses, so Warm 1 to Warm 3 all evaluated the prompt in about 10 ms.
